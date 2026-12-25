@@ -1,0 +1,54 @@
+[
+  {
+    "period": "test",
+    "rule_book": "starting",
+    "account_days": 719877,
+    "suspicious_days": 2359,
+    "alerts": 77696,
+    "true_alerts": 872,
+    "false_alerts": 76824,
+    "precision_rate": 0.011223228995057661,
+    "capture_rate": 0.36964815599830436,
+    "alerts_per_find": 89.10091743119266,
+    "alert_reduction": 0.0
+  },
+  {
+    "period": "test",
+    "rule_book": "tuned",
+    "account_days": 719877,
+    "suspicious_days": 2359,
+    "alerts": 32078,
+    "true_alerts": 866,
+    "false_alerts": 31212,
+    "precision_rate": 0.026996695554585698,
+    "capture_rate": 0.36710470538363715,
+    "alerts_per_find": 37.04157043879908,
+    "alert_reduction": 0.5871344728171335
+  },
+  {
+    "period": "tune",
+    "rule_book": "starting",
+    "account_days": 968964,
+    "suspicious_days": 3612,
+    "alerts": 113984,
+    "true_alerts": 1258,
+    "false_alerts": 112726,
+    "precision_rate": 0.01103663672094329,
+    "capture_rate": 0.34828349944629017,
+    "alerts_per_find": 90.60731319554849,
+    "alert_reduction": 0.0
+  },
+  {
+    "period": "tune",
+    "rule_book": "tuned",
+    "account_days": 968964,
+    "suspicious_days": 3612,
+    "alerts": 50641,
+    "true_alerts": 1329,
+    "false_alerts": 49312,
+    "precision_rate": 0.02624355759167473,
+    "capture_rate": 0.36794019933554817,
+    "alerts_per_find": 38.104589917231,
+    "alert_reduction": 0.5557183464345873
+  }
+]

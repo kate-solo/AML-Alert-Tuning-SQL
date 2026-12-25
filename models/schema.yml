@@ -1,0 +1,67 @@
+models:
+  - name: stg_transactions
+    description: One row per payment inside the simulated period.
+    columns:
+      - name: transaction_id
+        data_tests: [unique, not_null]
+      - name: payment_currency
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_currency'), field: currency}
+  - name: dim_account
+    columns:
+      - name: account_id
+        data_tests: [unique, not_null]
+      - name: account_key
+        data_tests: [unique, not_null]
+  - name: dim_currency
+    columns:
+      - name: currency
+        data_tests: [unique, not_null]
+      - name: usd_per_unit
+        data_tests: [not_null]
+  - name: dim_date
+    columns:
+      - name: date_day
+        data_tests: [unique]
+      - name: period
+        data_tests:
+          - accepted_values:
+              arguments: {values: [history, tune, test]}
+  - name: fct_movements
+    description: One row per payment and side (out for the sender, in for the receiver).
+    columns:
+      - name: account_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_account'), field: account_id}
+  - name: fct_account_day
+    description: One row per active account and day, with the seven measures the rules read.
+    columns:
+      - name: is_suspicious
+        data_tests: [not_null]
+  - name: fct_alert
+    description: One row per rule book, account and day with at least one broken rule.
+
+unit_tests:
+  - name: three_day_window_looks_back_only
+    description: Three payments just under the limit on 1, 3 and 5 September must never count as three in one window; day two before counts, day four before does not.
+    model: fct_account_day
+    given:
+      - input: ref('dim_date')
+        rows:
+          - {date_day: 2022-09-01, weekday: Thursday, period: history}
+          - {date_day: 2022-09-03, weekday: Saturday, period: tune}
+          - {date_day: 2022-09-05, weekday: Monday, period: tune}
+      - input: ref('fct_movements')
+        rows:
+          - {transaction_id: 1, paid_on: 2022-09-01, direction: out, account_id: 1, counterparty_id: 2, amount: 9000, currency: US Dollar, amount_usd: 9000, is_own_transfer: false, is_laundering: false}
+          - {transaction_id: 2, paid_on: 2022-09-03, direction: out, account_id: 1, counterparty_id: 3, amount: 9500, currency: US Dollar, amount_usd: 9500, is_own_transfer: false, is_laundering: true}
+          - {transaction_id: 3, paid_on: 2022-09-05, direction: out, account_id: 1, counterparty_id: 2, amount: 9900, currency: Euro, amount_usd: 9900, is_own_transfer: false, is_laundering: false}
+          - {transaction_id: 4, paid_on: 2022-09-05, direction: out, account_id: 1, counterparty_id: 1, amount: 9900, currency: Euro, amount_usd: 9900, is_own_transfer: true, is_laundering: false}
+    expect:
+      rows:
+        - {account_id: 1, paid_on: 2022-09-01, near_limit_payments_3d: 1, recipients_3d: 1, new_counterparties: 1, currencies_3d: 1, is_suspicious: false}
+        - {account_id: 1, paid_on: 2022-09-03, near_limit_payments_3d: 2, recipients_3d: 2, new_counterparties: 1, currencies_3d: 1, is_suspicious: true}
+        - {account_id: 1, paid_on: 2022-09-05, near_limit_payments_3d: 2, recipients_3d: 2, new_counterparties: 0, currencies_3d: 2, is_suspicious: false}

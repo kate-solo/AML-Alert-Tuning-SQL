@@ -1,0 +1,242 @@
+[
+  {
+    "period": "test",
+    "rule_book": "starting",
+    "rule_id": "R1",
+    "rule_name": "Just under the 10000 USD limit",
+    "threshold": 3,
+    "alerts": 35548,
+    "alerts_only_this_rule": 29804,
+    "finds_only_this_rule": 57
+  },
+  {
+    "period": "test",
+    "rule_book": "starting",
+    "rule_id": "R2",
+    "rule_name": "Money in and straight out",
+    "threshold": 10000,
+    "alerts": 4509,
+    "alerts_only_this_rule": 3197,
+    "finds_only_this_rule": 22
+  },
+  {
+    "period": "test",
+    "rule_book": "starting",
+    "rule_id": "R3",
+    "rule_name": "Fan-out to many accounts",
+    "threshold": 5,
+    "alerts": 27910,
+    "alerts_only_this_rule": 21214,
+    "finds_only_this_rule": 77
+  },
+  {
+    "period": "test",
+    "rule_book": "starting",
+    "rule_id": "R4",
+    "rule_name": "Fan-in from many accounts",
+    "threshold": 5,
+    "alerts": 6086,
+    "alerts_only_this_rule": 4006,
+    "finds_only_this_rule": 40
+  },
+  {
+    "period": "test",
+    "rule_book": "starting",
+    "rule_id": "R5",
+    "rule_name": "Round amounts",
+    "threshold": 2,
+    "alerts": 27,
+    "alerts_only_this_rule": 18,
+    "finds_only_this_rule": 0
+  },
+  {
+    "period": "test",
+    "rule_book": "starting",
+    "rule_id": "R6",
+    "rule_name": "Burst of new counterparties",
+    "threshold": 3,
+    "alerts": 2031,
+    "alerts_only_this_rule": 410,
+    "finds_only_this_rule": 27
+  },
+  {
+    "period": "test",
+    "rule_book": "starting",
+    "rule_id": "R7",
+    "rule_name": "Several currencies",
+    "threshold": 2,
+    "alerts": 12539,
+    "alerts_only_this_rule": 8836,
+    "finds_only_this_rule": 270
+  },
+  {
+    "period": "test",
+    "rule_book": "tuned",
+    "rule_id": "R1",
+    "rule_name": "Just under the 10000 USD limit",
+    "threshold": 10,
+    "alerts": 69,
+    "alerts_only_this_rule": 36,
+    "finds_only_this_rule": 12
+  },
+  {
+    "period": "test",
+    "rule_book": "tuned",
+    "rule_id": "R2",
+    "rule_name": "Money in and straight out",
+    "threshold": 10000,
+    "alerts": 4509,
+    "alerts_only_this_rule": 4114,
+    "finds_only_this_rule": 19
+  },
+  {
+    "period": "test",
+    "rule_book": "tuned",
+    "rule_id": "R4",
+    "rule_name": "Fan-in from many accounts",
+    "threshold": 4,
+    "alerts": 14549,
+    "alerts_only_this_rule": 11922,
+    "finds_only_this_rule": 78
+  },
+  {
+    "period": "test",
+    "rule_book": "tuned",
+    "rule_id": "R6",
+    "rule_name": "Burst of new counterparties",
+    "threshold": 2,
+    "alerts": 3441,
+    "alerts_only_this_rule": 1143,
+    "finds_only_this_rule": 75
+  },
+  {
+    "period": "test",
+    "rule_book": "tuned",
+    "rule_id": "R7",
+    "rule_name": "Several currencies",
+    "threshold": 2,
+    "alerts": 12539,
+    "alerts_only_this_rule": 11894,
+    "finds_only_this_rule": 298
+  },
+  {
+    "period": "tune",
+    "rule_book": "starting",
+    "rule_id": "R1",
+    "rule_name": "Just under the 10000 USD limit",
+    "threshold": 3,
+    "alerts": 39617,
+    "alerts_only_this_rule": 32670,
+    "finds_only_this_rule": 60
+  },
+  {
+    "period": "tune",
+    "rule_book": "starting",
+    "rule_id": "R2",
+    "rule_name": "Money in and straight out",
+    "threshold": 10000,
+    "alerts": 5671,
+    "alerts_only_this_rule": 3949,
+    "finds_only_this_rule": 40
+  },
+  {
+    "period": "tune",
+    "rule_book": "starting",
+    "rule_id": "R3",
+    "rule_name": "Fan-out to many accounts",
+    "threshold": 5,
+    "alerts": 51419,
+    "alerts_only_this_rule": 41055,
+    "finds_only_this_rule": 92
+  },
+  {
+    "period": "tune",
+    "rule_book": "starting",
+    "rule_id": "R4",
+    "rule_name": "Fan-in from many accounts",
+    "threshold": 5,
+    "alerts": 9256,
+    "alerts_only_this_rule": 5865,
+    "finds_only_this_rule": 63
+  },
+  {
+    "period": "tune",
+    "rule_book": "starting",
+    "rule_id": "R5",
+    "rule_name": "Round amounts",
+    "threshold": 2,
+    "alerts": 39,
+    "alerts_only_this_rule": 22,
+    "finds_only_this_rule": 0
+  },
+  {
+    "period": "tune",
+    "rule_book": "starting",
+    "rule_id": "R6",
+    "rule_name": "Burst of new counterparties",
+    "threshold": 3,
+    "alerts": 3479,
+    "alerts_only_this_rule": 767,
+    "finds_only_this_rule": 40
+  },
+  {
+    "period": "tune",
+    "rule_book": "starting",
+    "rule_id": "R7",
+    "rule_name": "Several currencies",
+    "threshold": 2,
+    "alerts": 20715,
+    "alerts_only_this_rule": 14430,
+    "finds_only_this_rule": 409
+  },
+  {
+    "period": "tune",
+    "rule_book": "tuned",
+    "rule_id": "R1",
+    "rule_name": "Just under the 10000 USD limit",
+    "threshold": 10,
+    "alerts": 99,
+    "alerts_only_this_rule": 65,
+    "finds_only_this_rule": 41
+  },
+  {
+    "period": "tune",
+    "rule_book": "tuned",
+    "rule_id": "R2",
+    "rule_name": "Money in and straight out",
+    "threshold": 10000,
+    "alerts": 5671,
+    "alerts_only_this_rule": 5100,
+    "finds_only_this_rule": 39
+  },
+  {
+    "period": "tune",
+    "rule_book": "tuned",
+    "rule_id": "R4",
+    "rule_name": "Fan-in from many accounts",
+    "threshold": 4,
+    "alerts": 22924,
+    "alerts_only_this_rule": 18518,
+    "finds_only_this_rule": 115
+  },
+  {
+    "period": "tune",
+    "rule_book": "tuned",
+    "rule_id": "R6",
+    "rule_name": "Burst of new counterparties",
+    "threshold": 2,
+    "alerts": 6215,
+    "alerts_only_this_rule": 2405,
+    "finds_only_this_rule": 162
+  },
+  {
+    "period": "tune",
+    "rule_book": "tuned",
+    "rule_id": "R7",
+    "rule_name": "Several currencies",
+    "threshold": 2,
+    "alerts": 20715,
+    "alerts_only_this_rule": 19667,
+    "finds_only_this_rule": 432
+  }
+]

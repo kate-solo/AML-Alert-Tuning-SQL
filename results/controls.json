@@ -1,0 +1,40 @@
+{
+  "shuffled_labels": [
+    {
+      "rule_book": "starting",
+      "average": 1.0070504430268576,
+      "lowest": 0.9442347243937502,
+      "highest": 1.0854090374954897
+    },
+    {
+      "rule_book": "tuned",
+      "average": 1.0055536350045318,
+      "lowest": 0.8297356609858483,
+      "highest": 1.188759254936248
+    }
+  ],
+  "source_totals": {
+    "transactions": 5078345,
+    "laundering_transactions": 5177,
+    "accounts": 515088,
+    "ach_share_of_laundering": 0.8659455282982422,
+    "ach_share_of_all": 0.11830566848057783,
+    "leftover_rows": 1108
+  },
+  "schemes": [
+    {
+      "rule_book": "starting",
+      "schemes": 208,
+      "schemes_flagged": 181
+    },
+    {
+      "rule_book": "tuned",
+      "schemes": 208,
+      "schemes_flagged": 181
+    }
+  ],
+  "finds_lost_and_gained": {
+    "lost": 121,
+    "gained": 115
+  }
+}

@@ -1,0 +1,15 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - name: Build and test on the sample
+        run: >
+          dbt build --profiles-dir . --exclude tag:full_data --vars
+          '{transactions_path: data/sample/transactions.parquet, attempts_path: data/sample/laundering_attempts.parquet}'
