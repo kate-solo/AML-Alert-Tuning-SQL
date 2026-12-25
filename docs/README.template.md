@@ -43,12 +43,13 @@ Seven rules: payments just under 10,000 USD, money in and straight out, fan-out,
 | Same payments doubled on purpose | the totals test fails, as it should (`scripts/negative_control.sh`) |
 | Whole laundering schemes with at least one participant flagged | {{old_schemes}} of {{schemes}} before, {{new_schemes}} of {{schemes}} after |
 
-The starting thresholds were committed before any rule was compared with a label, and the selection was committed before the test days were measured (see the git history).
+The starting thresholds were committed before any rule was compared with the labels; by then I had only seen label totals by day, payment type and currency. The selection was committed before I looked at the test-day results.
 
 ## Limits
 
 - The rules find {{new_capture}} of suspicious account-days (before: {{old_capture}}), and {{new_precision}} of alerts are real. It still takes {{new_per_find}} alerts to make one find (before: {{old_per_find}}).
 - The saving depends on where you start. The starting thresholds are my own round numbers, not a bank's settings.
+- I refined the threshold steps once, still on the tuning days only: the first, coarser search cut alerts by 34% there, the final one by 56%.
 - {{ach_laundering}} of laundering here moves by ACH transfer, against {{ach_all}} of all payments. Filtering on that would look brilliant and mean nothing in a real bank, so no rule uses it.
 - The simulator stops on 10 September; {{leftover}} later rows are mostly the tails of laundering chains and were left out, because just being there gives the answer away.
 - The round-amount rule could not be judged: only {{round_alerts}} alerts in the test days.
