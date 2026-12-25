@@ -1,0 +1,12 @@
+.venv/
+data/*
+!data/sample/
+target/
+logs/
+dbt_packages/
+*.duckdb
+*.duckdb.wal
+INTERVIEW.md
+.DS_Store
+.user.yml
+dbt_internal_packages/

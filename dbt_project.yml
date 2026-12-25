@@ -1,0 +1,23 @@
+name: aml_alert_tuning
+version: "1.0.0"
+profile: aml_alert_tuning
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+vars:
+  transactions_path: data/transactions.parquet
+  attempts_path: data/laundering_attempts.parquet
+  # The simulator only runs to 10 September; later rows are leftovers of laundering chains.
+  last_day: "2022-09-10"
+  # 1-2 Sep: history only. 3-7 Sep: choose thresholds. 8-10 Sep: measure once.
+  tune_from: "2022-09-03"
+  test_from: "2022-09-08"
+
+models:
+  aml_alert_tuning:
+    +materialized: table
+    +static_analysis: "off"
+    staging:
+      +materialized: view
